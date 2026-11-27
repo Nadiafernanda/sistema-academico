@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>@page{size:A4 portrait;margin:1.5cm}body{font-family:Helvetica,sans-serif;font-size:10pt}h1{color:#0B3D91}table{width:100%;border-collapse:collapse}th{background:#0B3D91;color:#fff;padding:5px;text-align:left}td{border-bottom:0.5px solid #ccc;padding:5px}</style></head>
+<body>
+  <h1>{{ object.nombre }} (Nivel {{ object.numero }})</h1>
+  <table><tr><th>Código</th><th>Asignatura</th><th>Carrera</th></tr>{% for c in object.cursos.all %}<tr><td>{{ c.codigo }}</td><td>{{ c.nombre }}</td><td>{{ c.carrera.nombre }}</td></tr>{% endfor %}</table>
+  <p style="font-size:8pt;color:#6b7280;margin-top:15px;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

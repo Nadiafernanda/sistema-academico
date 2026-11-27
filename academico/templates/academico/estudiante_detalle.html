@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block titulo %}{{ object.nombre_completo }} · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="fw-bold text-primary-emphasis mb-0">{{ object.nombre_completo }}</h3>
+    <span class="text-muted">Cédula: {{ object.cedula }} · {{ object.carrera.nombre }}</span>
+  </div>
+  <div class="d-flex gap-2 mt-2 mt-md-0">
+    <a href="{% url 'academico:estudiante_pdf' object.pk %}" target="_blank" class="btn btn-danger btn-sm">
+      <i class="bi bi-file-pdf me-1"></i> Certificado PDF + QR
+    </a>
+    <a href="{% url 'academico:estudiante_word' object.pk %}" class="btn btn-info text-white btn-sm">
+      <i class="bi bi-file-earmark-word me-1"></i> Descargar Word
+    </a>
+    <a href="{% url 'academico:estudiante_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+  </div>
+</div>
+
+{% if es_mejor_promedio %}
+<div class="alert alert-warning border-warning shadow-sm d-flex align-items-center gap-2">
+  <i class="bi bi-trophy-fill fs-4 text-warning-emphasis"></i>
+  <div><strong>¡Mejor Promedio Detectado!</strong> Este estudiante posee el promedio más alto del sistema académico ({{ promedio_general }}).</div>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-md-8">
+    <div class="card card-azul p-3 h-100">
+      <div class="row align-items-center">
+        <div class="col-sm-3 text-center mb-2 mb-sm-0">
+          {% if object.foto %}
+            <img src="{{ object.foto.url }}" class="img-thumbnail rounded-circle" style="width:110px;height:110px;object-fit:cover;">
+          {% else %}
+            <div class="rounded-circle bg-primary-subtle d-inline-flex align-items-center justify-content-center" style="width:110px;height:110px;">
+              <i class="bi bi-person-fill display-4 text-primary"></i>
+            </div>
+          {% endif %}
+        </div>
+        <div class="col-sm-9">
+          <p class="mb-1"><strong>Facultad:</strong> {{ object.carrera.facultad.nombre }} ({{ object.carrera.facultad.universidad.siglas }})</p>
+          <p class="mb-1"><strong>Correo:</strong> {{ object.email|default:"—" }}</p>
+          <p class="mb-1"><strong>Teléfono:</strong> {{ object.telefono|default:"—" }}</p>
+          <p class="mb-1"><strong>Fecha de nacimiento:</strong> {{ object.fecha_nacimiento|date:"d/m/Y"|default:"—" }}</p>
+          <div class="d-flex flex-wrap gap-3 mt-2 pt-2 border-top small">
+            <span><strong>Promedio general:</strong> <span class="badge bg-primary">{{ promedio_general }}</span></span>
+            <span><strong>Nota más alta:</strong> <span class="text-success fw-bold">{{ nota_maxima }}</span></span>
+            <span><strong>Nota más baja:</strong> <span class="text-danger fw-bold">{{ nota_minima }}</span></span>
+            <span><strong>Rango:</strong> <span class="fw-bold">{{ rango_notas }}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-azul p-3 text-center h-100">
+      <div class="small fw-bold text-primary-emphasis mb-1"><i class="bi bi-qr-code-scan me-1"></i> Código QR Verificador</div>
+      <img src="{{ qr_data_uri }}" alt="QR Certificado" class="mx-auto" style="width:125px;height:125px;">
+      <small class="text-muted mt-1" style="font-size:11px;">{{ object.codigo_certificado }}</small>
+      <a href="{{ url_verificacion }}" class="btn btn-outline-primary btn-sm mt-2">Validar Certificado</a>
+    </div>
+  </div>
+</div>
+
+<div class="card card-azul p-3">
+  <h5 class="fw-bold text-primary-emphasis mb-3">Récord Académico (Matrículas y Calificaciones)</h5>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead class="table-primary">
+        <tr><th>Periodo</th><th>Asignatura</th><th>Paralelo / Jornada</th><th>N1</th><th>N2</th><th>N3</th><th>Promedio</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        {% for m in matriculas %}
+        <tr>
+          <td>{{ m.seccion.periodo.nombre }}</td>
+          <td>{{ m.seccion.curso }}</td>
+          <td>{{ m.seccion.paralelo }} · {{ m.seccion.get_jornada_display }}</td>
+          <td>{{ m.nota.n1|default:"—" }}</td>
+          <td>{{ m.nota.n2|default:"—" }}</td>
+          <td>{{ m.nota.n3|default:"—" }}</td>
+          <td class="fw-bold">{{ m.nota.promedio|default:"—" }}</td>
+          <td>
+            {% if m.nota %}
+              <span class="badge {% if m.nota.estado == 'aprobado' %}bg-success{% else %}bg-danger{% endif %}">{{ m.nota.get_estado_display }}</span>
+            {% else %}
+              <span class="badge bg-secondary">Sin nota</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-muted">No registra matrículas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

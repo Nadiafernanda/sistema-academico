@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar eliminación · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6">
+    <div class="card card-azul border-0">
+      <div class="card-header bg-danger text-white fw-bold">
+        <i class="bi bi-exclamation-triangle me-2"></i>Confirmar eliminación
+      </div>
+      <div class="card-body p-4">
+        <p>¿Estás seguro de que deseas eliminar <strong>{{ object }}</strong>?</p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+          <a href="javascript:history.back()" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

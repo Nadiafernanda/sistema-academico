@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Matrícula #{{ object.pk }} · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-bold text-primary-emphasis mb-0">Matrícula N.º {{ object.pk }}</h3>
+  <div class="d-flex gap-2">
+    <a href="{% url 'academico:matricula_pdf' object.pk %}" target="_blank" class="btn btn-danger btn-sm"><i class="bi bi-file-pdf me-1"></i> Comprobante PDF</a>
+    <a href="{% url 'academico:matricula_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+  </div>
+</div>
+<div class="card card-azul p-4">
+  <p><strong>Estudiante:</strong> {{ object.estudiante.nombre_completo }} ({{ object.estudiante.cedula }})</p>
+  <p><strong>Sección:</strong> {{ object.seccion }} · <strong>Docente:</strong> {{ object.seccion.profesor }}</p>
+  <p><strong>Fecha de matrícula:</strong> {{ object.fecha|date:"d/m/Y" }}</p>
+  <hr>
+  <h5>Calificaciones</h5>
+  {% if object.nota %}
+    <div class="d-flex flex-wrap gap-3 align-items-center">
+      <span>N1: <strong>{{ object.nota.n1 }}</strong></span>
+      <span>N2: <strong>{{ object.nota.n2 }}</strong></span>
+      <span>N3: <strong>{{ object.nota.n3 }}</strong></span>
+      <span>Promedio: <strong class="fs-5 text-primary">{{ object.nota.promedio }}</strong></span>
+      <span class="badge {% if object.nota.estado == 'aprobado' %}bg-success{% else %}bg-danger{% endif %} fs-6">{{ object.nota.get_estado_display }}</span>
+    </div>
+  {% else %}
+    <p class="text-muted">Sin calificaciones registradas.</p>
+  {% endif %}
+</div>
+{% endblock %}

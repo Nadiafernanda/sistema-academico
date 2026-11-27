@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    body { font-family: Helvetica, sans-serif; font-size: 10pt; }
+    h1 { color: #0B3D91; font-size: 15pt; }
+    .box { border: 1px solid #bfdbfe; background: #eff6ff; padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Ficha de Tutoría Académica N.º {{ object.pk }}</h1>
+  <p><b>Estudiante:</b> {{ object.estudiante }}<br><b>Docente:</b> {{ object.profesor }}<br><b>Asignatura:</b> {{ object.curso|default:"General" }}</p>
+  <div class="box">
+    <b>Tema:</b> {{ object.tema }}<br>
+    <b>Fecha y hora:</b> {{ object.fecha|date:"d/m/Y" }} {{ object.hora|default:"" }}<br>
+    <b>Modalidad:</b> {{ object.get_modalidad_display }} · <b>Estado:</b> {{ object.get_estado_display }}<br><br>
+    <b>Observaciones:</b><br>{{ object.observaciones|default:"—" }}
+  </div>
+  <p style="font-size:8pt; color:#6b7280; margin-top:20px;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

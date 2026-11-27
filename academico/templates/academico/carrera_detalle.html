@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}{{ object.nombre }} · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="fw-bold text-primary-emphasis mb-0">{{ object.codigo }} · {{ object.nombre }}</h3>
+    <span class="text-muted">{{ object.facultad.nombre }} · {{ object.duracion_semestres }} semestres</span>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'academico:carrera_pdf' object.pk %}" target="_blank" class="btn btn-danger btn-sm"><i class="bi bi-file-pdf me-1"></i> Malla PDF</a>
+    <a href="{% url 'academico:carrera_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+  </div>
+</div>
+
+<div class="card card-azul p-4">
+  <h5 class="fw-bold text-primary-emphasis mb-3">Malla Curricular</h5>
+  {% regroup cursos by semestre as niveles %}
+  {% for nivel in niveles %}
+    <h6 class="fw-bold text-primary mt-3">{{ nivel.grouper }}</h6>
+    <ul class="list-group list-group-flush mb-2">
+      {% for c in nivel.list %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span><strong>{{ c.codigo }}</strong> · {{ c.nombre }}</span>
+          <span class="badge bg-primary-subtle text-primary">{{ c.creditos }} créditos</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% empty %}
+    <p class="text-muted mb-0">No hay asignaturas registradas en esta carrera.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    body { font-family: Helvetica, sans-serif; font-size: 9.5pt; color: #1f2937; }
+    .header { border-bottom: 2px solid #0B3D91; padding-bottom: 8px; margin-bottom: 12px; }
+    h1 { font-size: 16pt; color: #0B3D91; margin: 0; }
+    .sub { font-size: 9pt; color: #4b5563; }
+    .badge-mejor { background: #fef3c7; border: 1px solid #d97706; color: #92400e; padding: 6px 10px; margin: 8px 0; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #0B3D91; color: #fff; padding: 5px; text-align: left; font-size: 8.5pt; }
+    td { border-bottom: 0.5px solid #d1d5db; padding: 5px; font-size: 8.5pt; }
+    .resumen { background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px; margin-top: 10px; }
+    .qr-box { text-align: right; }
+    .firmas { margin-top: 35px; width: 100%; }
+    .firmas td { border: none; text-align: center; padding-top: 25px; }
+  </style>
+</head>
+<body>
+  <table class="header">
+    <tr>
+      <td style="border:none;">
+        {% if object.carrera.facultad.universidad.logo %}
+          <img src="{{ object.carrera.facultad.universidad.logo.url }}" width="55">
+        {% endif %}
+        <h1>CERTIFICADO DE NOTAS Y FICHA ACADÉMICA</h1>
+        <div class="sub">{{ object.carrera.facultad.universidad.nombre }} ({{ object.carrera.facultad.universidad.siglas }})</div>
+      </td>
+      <td class="qr-box" style="border:none; width:120px;">
+        <img src="{{ qr_data_uri }}" width="95" height="95"><br>
+        <span style="font-size:7pt; color:#6b7280;">QR Verificador</span>
+      </td>
+    </tr>
+  </table>
+
+  <table>
+    <tr>
+      <td style="border:none;">
+        <b>Estudiante:</b> {{ object.nombre_completo }}<br>
+        <b>Cédula:</b> {{ object.cedula }}<br>
+        <b>Carrera:</b> {{ object.carrera.nombre }}<br>
+        <b>Facultad:</b> {{ object.carrera.facultad.nombre }}
+      </td>
+      <td style="border:none; text-align:right;">
+        {% if object.foto %}
+          <img src="{{ object.foto.url }}" width="65">
+        {% endif %}
+      </td>
+    </tr>
+  </table>
+
+  {% if es_mejor_promedio %}
+    <div class="badge-mejor">DISTINCIÓN ACADÉMICA: MEJOR PROMEDIO DEL SISTEMA ({{ promedio_general }} / 100)</div>
+  {% endif %}
+
+  <table>
+    <tr>
+      <th>Periodo</th><th>Asignatura</th><th>Jornada</th><th>N1</th><th>N2</th><th>N3</th><th>Promedio</th><th>Estado</th>
+    </tr>
+    {% for m in matriculas %}
+    <tr>
+      <td>{{ m.seccion.periodo.nombre }}</td>
+      <td>{{ m.seccion.curso.nombre }}</td>
+      <td>{{ m.seccion.get_jornada_display }}</td>
+      <td>{{ m.nota.n1|default:"—" }}</td>
+      <td>{{ m.nota.n2|default:"—" }}</td>
+      <td>{{ m.nota.n3|default:"—" }}</td>
+      <td><b>{{ m.nota.promedio|default:"—" }}</b></td>
+      <td style="color:{% if m.nota.estado == 'aprobado' %}#0c7a43{% else %}#b23a2e{% endif %}; font-weight:bold;">
+        {{ m.nota.get_estado_display|default:"Sin nota" }}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="resumen">
+    <b>Promedio General:</b> {{ promedio_general }} / 100 &nbsp;|&nbsp;
+    <b>Nota más alta:</b> {{ nota_maxima }} &nbsp;|&nbsp;
+    <b>Nota más baja:</b> {{ nota_minima }} &nbsp;|&nbsp;
+    <b>Rango:</b> {{ rango_notas }}<br>
+    <span style="font-size:8pt; color:#4b5563;">Código verificador: {{ object.codigo_certificado }}</span>
+  </div>
+
+  <table class="firmas">
+    <tr>
+      <td>___________________________<br>Secretaría Académica</td>
+      <td>___________________________<br>{{ object.nombre_completo }}</td>
+    </tr>
+  </table>
+  <p style="font-size:8pt; color:#6b7280; margin-top:15px;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Tutoría · Sistema Académico{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-bold text-primary-emphasis mb-0">Tutoría Académica</h3>
+  <div>
+    <a href="{% url 'academico:tutoria_pdf' object.pk %}" target="_blank" class="btn btn-danger btn-sm"><i class="bi bi-file-pdf me-1"></i> Ficha PDF</a>
+    <a href="{% url 'academico:tutoria_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+  </div>
+</div>
+<div class="card card-azul p-4">
+  <p><strong>Tema:</strong> {{ object.tema }}</p>
+  <p><strong>Estudiante:</strong> {{ object.estudiante }} · <strong>Docente:</strong> {{ object.profesor }}</p>
+  <p><strong>Asignatura:</strong> {{ object.curso|default:"General" }} · <strong>Fecha:</strong> {{ object.fecha|date:"d/m/Y" }} {{ object.hora|default:"" }}</p>
+  <p><strong>Modalidad:</strong> {{ object.get_modalidad_display }} · <strong>Estado:</strong> {{ object.get_estado_display }}</p>
+  <p class="mb-0"><strong>Observaciones:</strong> {{ object.observaciones|default:"—" }}</p>
+</div>
+{% endblock %}

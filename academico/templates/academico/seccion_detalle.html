@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}{{ object }} · Sistema Académico{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-bold text-primary-emphasis mb-0">{{ object }}</h3>
+  <div>
+    <a href="{% url 'academico:seccion_pdf' object.pk %}" target="_blank" class="btn btn-danger btn-sm"><i class="bi bi-file-pdf me-1"></i> Acta PDF</a>
+    <a href="{% url 'academico:seccion_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+  </div>
+</div>
+<div class="card card-azul p-4">
+  <p><strong>Docente:</strong> {{ object.profesor }} · <strong>Cupo:</strong> {{ object.inscritos }} / {{ object.cupo }}</p>
+  <table class="table table-sm">
+    <thead class="table-primary"><tr><th>Estudiante</th><th>N1</th><th>N2</th><th>N3</th><th>Promedio</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for m in object.matriculas.all %}
+      <tr>
+        <td>{{ m.estudiante }}</td>
+        <td>{{ m.nota.n1|default:"—" }}</td><td>{{ m.nota.n2|default:"—" }}</td><td>{{ m.nota.n3|default:"—" }}</td>
+        <td class="fw-bold">{{ m.nota.promedio|default:"—" }}</td>
+        <td>{{ m.nota.get_estado_display|default:"Sin nota" }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="6" class="text-muted">Sin inscritos.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

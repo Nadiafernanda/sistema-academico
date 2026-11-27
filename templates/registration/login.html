@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar Sesión · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5 col-lg-4">
+    <div class="card card-azul border-0">
+      <div class="card-header text-white text-center py-3" style="background: linear-gradient(120deg, #04153b, #1546a6, #0ea5e9); border-radius: 14px 14px 0 0;">
+        <h4 class="mb-0 fw-bold"><i class="bi bi-stars me-2"></i>Sistema Académico</h4>
+        <small class="opacity-75">Acceso con roles y verificación QR</small>
+      </div>
+      <div class="card-body p-4">
+        {% if form.errors %}
+          <div class="alert alert-danger py-2 small">
+            Usuario o contraseña incorrectos. Intenta nuevamente.
+          </div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="id_username">Usuario</label>
+            <input type="text" name="username" id="id_username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="id_password">Contraseña</label>
+            <input type="password" name="password" id="id_password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar
+          </button>
+        </form>
+
+        <hr class="my-3">
+        <div class="small text-muted">
+          <strong>Usuarios de prueba:</strong><br>
+          Admin: <code>admin</code> / <code>admin1234</code><br>
+          Docente: <code>docente1</code> / <code>docente1234</code><br>
+          Estudiante: <code>estudiante1</code> / <code>estudiante1234</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

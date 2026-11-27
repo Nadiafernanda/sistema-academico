@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    body { font-family: Helvetica, sans-serif; font-size: 10pt; color: #1f2937; }
+    h1 { font-size: 15pt; color: #0B3D91; margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #0B3D91; color: #fff; padding: 6px; text-align: left; }
+    td { border-bottom: 0.5px solid #d1d5db; padding: 6px; }
+    .firmas { margin-top: 40px; }
+    .firmas td { border: none; text-align: center; padding-top: 25px; }
+  </style>
+</head>
+<body>
+  {% if object.estudiante.carrera.facultad.universidad.logo %}
+    <img src="{{ object.estudiante.carrera.facultad.universidad.logo.url }}" width="55">
+  {% endif %}
+  <h1>Comprobante de Matrícula N.º {{ object.pk }}</h1>
+  <p>{{ object.estudiante.carrera.facultad.universidad.nombre }}</p>
+
+  <p>
+    <b>Estudiante:</b> {{ object.estudiante.nombre_completo }} ({{ object.estudiante.cedula }})<br>
+    <b>Carrera:</b> {{ object.estudiante.carrera.nombre }}<br>
+    <b>Asignatura:</b> {{ object.seccion.curso }} ({{ object.seccion.curso.creditos }} créditos)<br>
+    <b>Paralelo / Jornada:</b> {{ object.seccion.paralelo }} · {{ object.seccion.get_jornada_display }} · <b>Periodo:</b> {{ object.seccion.periodo }}<br>
+    <b>Docente:</b> {{ object.seccion.profesor }}
+  </p>
+
+  <table>
+    <tr><th>Nota 1</th><th>Nota 2</th><th>Nota 3</th><th>Promedio</th><th>Estado</th></tr>
+    <tr>
+      <td>{{ object.nota.n1|default:"—" }}</td>
+      <td>{{ object.nota.n2|default:"—" }}</td>
+      <td>{{ object.nota.n3|default:"—" }}</td>
+      <td><b>{{ object.nota.promedio|default:"—" }}</b></td>
+      <td style="color:{% if object.nota.estado == 'aprobado' %}#0c7a43{% else %}#b23a2e{% endif %}; font-weight:bold;">
+        {{ object.nota.get_estado_display|default:"Sin nota" }}
+      </td>
+    </tr>
+  </table>
+  <p style="font-size:8.5pt; color:#4b5563;">Nota mínima de aprobación: 70.00 / 100.</p>
+
+  <table class="firmas">
+    <tr><td>_________________________<br>Secretaría</td><td>_________________________<br>Estudiante</td></tr>
+  </table>
+  <p style="font-size:8pt; color:#6b7280; margin-top:15px;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

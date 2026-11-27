@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    body { font-family: Helvetica, sans-serif; font-size: 9.5pt; }
+    h1 { color: #0B3D91; font-size: 15pt; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #0B3D91; color: #fff; padding: 5px; text-align: left; }
+    td { border-bottom: 0.5px solid #ccc; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Acta de Calificaciones · {{ object }}</h1>
+  <p><b>Docente:</b> {{ object.profesor }} · <b>Inscritos:</b> {{ object.inscritos }} / {{ object.cupo }}</p>
+  <table>
+    <tr><th>Cédula</th><th>Estudiante</th><th>N1</th><th>N2</th><th>N3</th><th>Promedio</th><th>Estado</th></tr>
+    {% for m in object.matriculas.all %}
+      <tr>
+        <td>{{ m.estudiante.cedula }}</td>
+        <td>{{ m.estudiante }}</td>
+        <td>{{ m.nota.n1|default:"—" }}</td>
+        <td>{{ m.nota.n2|default:"—" }}</td>
+        <td>{{ m.nota.n3|default:"—" }}</td>
+        <td><b>{{ m.nota.promedio|default:"—" }}</b></td>
+        <td>{{ m.nota.get_estado_display|default:"Sin nota" }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p style="margin-top:40px;">___________________________<br>Firma del Docente: {{ object.profesor }}</p>
+  <p style="font-size:8pt; color:#6b7280;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

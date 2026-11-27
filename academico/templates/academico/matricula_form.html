@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo_pagina }} · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card card-azul border-0">
+      <div class="card-header text-white fw-bold" style="background: #0b2d72; border-radius: 14px 14px 0 0;">
+        {{ titulo_pagina }}
+      </div>
+      <div class="card-body p-4">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <h6 class="fw-bold text-primary mb-3">1. Datos de la Matrícula</h6>
+          <div class="row g-3 mb-4">
+            {% for field in form %}
+              <div class="col-md-4">
+                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <h6 class="fw-bold text-primary mb-3">2. Calificaciones (sobre 100 · aprueba con ≥ 70)</h6>
+          {{ nota_formset.management_form }}
+          {% for nform in nota_formset %}
+            {{ nform.id }}
+            <div class="row g-3 p-3 rounded bg-light border mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Nota 1</label>
+                {{ nform.n1 }}
+                {% if nform.n1.errors %}<div class="text-danger small">{{ nform.n1.errors }}</div>{% endif %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Nota 2</label>
+                {{ nform.n2 }}
+                {% if nform.n2.errors %}<div class="text-danger small">{{ nform.n2.errors }}</div>{% endif %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Nota 3</label>
+                {{ nform.n3 }}
+                {% if nform.n3.errors %}<div class="text-danger small">{{ nform.n3.errors }}</div>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save me-1"></i> Guardar Matrícula y Notas</button>
+            <a href="{% url 'academico:matricula_lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

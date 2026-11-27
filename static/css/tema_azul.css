@@ -1,0 +1,145 @@
+/* =====================================================================
+ * static/css/tema_azul.css · Menú en varios tonos azules con estrellitas
+ * y movimientos suaves
+ * ===================================================================== */
+:root {
+  --azul-noche: #04153b;
+  --azul-profundo: #0b2d72;
+  --azul-medio: #1546a6;
+  --azul-brillante: #2563eb;
+  --azul-cielo: #38bdf8;
+  --azul-hielo: #e0f2fe;
+}
+
+body {
+  background: linear-gradient(180deg, #f0f6ff 0%, #e6f0ff 100%);
+  min-height: 100vh;
+}
+
+/* Barra de navegación principal con degradado animado en tonos azules */
+.navbar-estelar {
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(120deg, #04153b 0%, #0b2d72 30%, #1546a6 65%, #1d4ed8 85%, #0ea5e9 100%);
+  background-size: 220% 220%;
+  animation: flujoAzul 12s ease infinite;
+  box-shadow: 0 6px 24px rgba(11, 45, 114, 0.35);
+  border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+  z-index: 1030;
+}
+
+@keyframes flujoAzul {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Capa de estrellitas animadas dentro del menú */
+.estrellas-capa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.estrella {
+  position: absolute;
+  color: #e0f2fe;
+  text-shadow: 0 0 8px #7dd3fc, 0 0 14px #38bdf8;
+  animation: destello var(--dur, 3s) ease-in-out infinite, flotar var(--f-dur, 6s) ease-in-out infinite;
+  opacity: 0.75;
+  user-select: none;
+}
+
+@keyframes destello {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  50%      { opacity: 1;    transform: scale(1.25) rotate(18deg); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-4px); }
+}
+
+.navbar-estelar .container-fluid {
+  position: relative;
+  z-index: 2;
+}
+
+.navbar-estelar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(56, 189, 248, 0.5);
+  transition: transform 0.25s ease;
+}
+
+.navbar-estelar .navbar-brand:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.navbar-estelar .nav-link {
+  color: rgba(224, 242, 254, 0.94) !important;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.navbar-estelar .nav-link:hover,
+.navbar-estelar .nav-link:focus,
+.navbar-estelar .show > .nav-link {
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+}
+
+/* Submenús con tonos azules y animación de entrada */
+.navbar-estelar .dropdown-menu {
+  background: linear-gradient(160deg, #071d4d 0%, #0f3a8a 100%);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(4, 21, 59, 0.45);
+  padding: 0.5rem;
+  animation: caerMenu 0.22s ease-out;
+}
+
+@keyframes caerMenu {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.navbar-estelar .dropdown-item {
+  color: #e0f2fe;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.navbar-estelar .dropdown-item:hover {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.65), rgba(56, 189, 248, 0.45));
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Tarjetas del dashboard */
+.card-azul {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(11, 45, 114, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card-azul:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(11, 45, 114, 0.14);
+}
+
+.banner-mejor {
+  background: linear-gradient(120deg, #0b2d72, #1d4ed8, #0284c7);
+  color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.25);
+}

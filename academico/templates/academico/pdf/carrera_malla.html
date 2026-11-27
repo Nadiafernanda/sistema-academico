@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @page { size: A4 portrait; margin: 1.5cm; }
+    body { font-family: Helvetica, sans-serif; font-size: 9.5pt; }
+    h1 { color: #0B3D91; font-size: 15pt; }
+    h3 { color: #1546a6; margin-top: 12px; margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #0B3D91; color: #fff; padding: 5px; text-align: left; }
+    td { border-bottom: 0.5px solid #ccc; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Malla Curricular: {{ object.codigo }} · {{ object.nombre }}</h1>
+  <p>{{ object.facultad.nombre }} · Duración: {{ object.duracion_semestres }} semestres</p>
+  {% regroup cursos by semestre as niveles %}
+  {% for nivel in niveles %}
+    <h3>{{ nivel.grouper }}</h3>
+    <table>
+      <tr><th>Código</th><th>Asignatura</th><th>Créditos</th></tr>
+      {% for c in nivel.list %}
+        <tr><td>{{ c.codigo }}</td><td>{{ c.nombre }}</td><td>{{ c.creditos }}</td></tr>
+      {% endfor %}
+    </table>
+  {% endfor %}
+  <p style="font-size:8pt; color:#6b7280; margin-top:15px;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

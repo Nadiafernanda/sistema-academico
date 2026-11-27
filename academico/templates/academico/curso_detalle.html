@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}{{ object }} · Sistema Académico{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-bold text-primary-emphasis mb-0">{{ object }}</h3>
+  <div>
+    <a href="{% url 'academico:curso_pdf' object.pk %}" target="_blank" class="btn btn-danger btn-sm"><i class="bi bi-file-pdf me-1"></i> Ficha PDF</a>
+    <a href="{% url 'academico:curso_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+  </div>
+</div>
+<div class="card card-azul p-4">
+  <p><strong>Carrera:</strong> {{ object.carrera }} · <strong>Semestre:</strong> {{ object.semestre }} · <strong>Créditos:</strong> {{ object.creditos }}</p>
+  <h6 class="fw-bold">Secciones</h6>
+  <ul class="list-group list-group-flush">
+    {% for s in object.secciones.all %}
+      <li class="list-group-item">{{ s }} — Docente: {{ s.profesor }}</li>
+    {% empty %}<li class="list-group-item text-muted">Sin secciones.</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

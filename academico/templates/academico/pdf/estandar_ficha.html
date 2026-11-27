@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>@page{size:A4 portrait;margin:1.5cm}body{font-family:Helvetica,sans-serif;font-size:10pt}h1{color:#0B3D91}</style></head>
+<body>
+  <h1>Estándar de Calificación: {{ object.nombre }}</h1>
+  <p><b>Equivalencia:</b> {{ object.equivalencia }}</p>
+  <p><b>Rango:</b> {{ object.nota_minima }} - {{ object.nota_maxima }}</p>
+  <p><b>¿Aprueba?:</b> {{ object.aprueba|yesno:"Sí,No" }}</p>
+  <p><b>Descripción:</b> {{ object.descripcion|default:"—" }}</p>
+  <p style="font-size:8pt;color:#6b7280;margin-top:15px;">Generado el {{ fecha|date:"d/m/Y H:i" }} por {{ usuario.username }}.</p>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Verificación de Certificado QR · Sistema Académico{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card card-azul border-0">
+      <div class="card-header bg-success text-white fw-bold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-patch-check-fill me-2"></i>Certificado Verificado Oficialmente</span>
+        <span class="badge bg-light text-success">Autenticado</span>
+      </div>
+      <div class="card-body p-4">
+        <h4 class="fw-bold text-primary-emphasis">{{ object.nombre_completo }}</h4>
+        <p class="text-muted mb-3">
+          Cédula: <strong>{{ object.cedula }}</strong> · Carrera: <strong>{{ object.carrera.nombre }}</strong><br>
+          Código verificador: <code>{{ object.codigo_certificado }}</code> · Promedio General: <strong>{{ promedio_general }}</strong>
+        </p>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead class="table-primary">
+              <tr><th>Periodo</th><th>Asignatura</th><th>Promedio</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              {% for m in matriculas %}
+              <tr>
+                <td>{{ m.seccion.periodo.nombre }}</td>
+                <td>{{ m.seccion.curso }}</td>
+                <td class="fw-bold">{{ m.nota.promedio|default:"—" }}</td>
+                <td>{{ m.nota.get_estado_display|default:"Sin nota" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <a href="{% url 'academico:estudiante_detalle' object.pk %}" class="btn btn-primary btn-sm mt-2">Ir a la ficha completa</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
